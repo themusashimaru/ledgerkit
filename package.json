@@ -1,0 +1,16 @@
+{
+  "name": "ledgerkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A double-entry ledger engine in strict TypeScript: balanced-by-construction entries, bigint minor-unit money, idempotent posting, point-in-time balances.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}
