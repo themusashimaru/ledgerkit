@@ -14,11 +14,16 @@ This is the core that sits under invoicing, POS, billing, and wallet systems: th
 4. **Posting is idempotent.** Replay the same idempotency key (a Stripe event id, a POS transaction number) and you get the original entry back, posted exactly once. Same key with *different* contents throws loudly, because that's a caller bug that silence would bury.
 5. **Balances are derived state.** The cached balance of every account must always equal a full recomputation from the journal. The test suite enforces this equivalence under fuzz; if the cache can disagree with the journal, the cache is lying to someone.
 
+## Install
+
+```bash
+npm install ledgerkit
+```
+
 ## Usage
 
 ```ts
-import { Ledger } from "./src/ledger.js";
-import { Money, USD } from "./src/money.js";
+import { Ledger, Money, USD } from "ledgerkit";
 
 const ledger = new Ledger(USD);
 ledger.openAccount("cash", "asset");
