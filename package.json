@@ -1,12 +1,42 @@
 {
   "name": "ledgerkit",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "A double-entry ledger engine in strict TypeScript: balanced-by-construction entries, bigint minor-unit money, idempotent posting, point-in-time balances.",
+  "keywords": [
+    "ledger",
+    "double-entry",
+    "accounting",
+    "bookkeeping",
+    "money",
+    "bigint",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/themusashimaru/ledgerkit.git"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
